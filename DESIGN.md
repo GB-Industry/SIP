@@ -305,3 +305,16 @@ The drawing index is a `dialog.guide.levels` that reuses the guide sheet. It ope
 
 On small screens the approval stamp sits 68px from the top of the board so it clears the three buttons.
 
+## Phones
+
+- **Landscape** (`orientation: landscape` and `max-height: 520px`): the layout becomes one row of three columns, [views 27% | board | titleblock 128px].
+  - The zone ticks, the outer border and the maker line are hidden, the lede is hidden, and the English captions are dropped.
+  - The titleblock becomes a vertical strip: the name and arrows, then a 2×2 tool grid, then the seal at the bottom.
+  - The clear-confirm popover opens to the left of the strip.
+  - Dialogs widen, and they scroll if they are taller than the screen.
+- **Portrait on a touch phone** (`orientation: portrait`, `max-width: 600px`, `pointer: coarse`): a full-screen `.rotate-hint` asks the player to turn the phone. A small phone icon in it turns 90°.
+  - Where `screen.orientation.lock` exists (Android Chrome), a button enters fullscreen and locks the screen to landscape.
+  - "세로로 계속하기" dismisses the hint for the session (`sessionStorage` key `sip-portrait-ok`) and falls back to the stacked portrait layout.
+  - While the hint is up, the guide dialog waits.
+- **Board scale:** the board cell is sized so the tallest levels (4 high, ±7 rows) fit.
+

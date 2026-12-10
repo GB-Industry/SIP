@@ -6,7 +6,7 @@
 <title>SIP — Sketch Isometric Puzzles · 세 투상도를 보고 등각투상도 그리기</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -96,6 +96,24 @@
   <p class="maker"><span class="maker-logo" role="img" aria-label="GB INDUSTRIES 로고"></span><b>GB INDUSTRIES</b><span aria-hidden="true">· THIRD ANGLE PROJECTION</span></p>
 </div>
 
+<!-- 휴대폰 세로: 가로로 돌리라는 안내 -->
+<div class="rotate-hint" id="rotate-hint" role="dialog" aria-modal="true" aria-labelledby="rotate-title" aria-describedby="rotate-desc">
+  <svg class="rotate-art" viewBox="0 0 120 120" aria-hidden="true">
+    <path class="rotate-arc" d="M30 26a44 44 0 0 1 64 6"/>
+    <path class="rotate-arc" d="M87 25l7 7-9 3"/>
+    <g class="rotate-phone">
+      <rect x="40" y="30" width="40" height="70" rx="6"/>
+      <line x1="54" y1="37" x2="66" y2="37"/>
+      <path class="rotate-iso" d="M60 56l10 6v11l-10 6-10-6V62z M50 62l10 6 10-6 M60 68v11"/>
+    </g>
+  </svg>
+  <p class="rotate-kicker">LANDSCAPE · 가로 보기</p>
+  <h2 id="rotate-title">휴대폰을 가로로 돌려 주세요</h2>
+  <p id="rotate-desc">도면을 넓게 펼쳐야 선을 긋기 편해요.<br>화면 자동 회전이 꺼져 있다면 먼저 켜 주세요.</p>
+  <button class="guide-go rotate-full" id="rotate-full" type="button" hidden>가로 전체 화면으로 보기</button>
+  <button class="rotate-skip" id="rotate-skip" type="button">세로로 계속하기</button>
+</div>
+
 <dialog class="guide levels" id="levels" aria-labelledby="levels-title">
   <div class="guide-sheet">
     <header class="guide-head">
@@ -139,9 +157,9 @@
   </form>
 </dialog>
 
-<script src="geometry.js?v=17"></script>
-<script src="puzzles.js?v=17"></script>
-<script src="sound.js?v=17"></script>
-<script src="game.js?v=17"></script>
+<script src="geometry.js?v=22"></script>
+<script src="puzzles.js?v=22"></script>
+<script src="sound.js?v=22"></script>
+<script src="game.js?v=22"></script>
 </body>
 </html>

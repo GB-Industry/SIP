@@ -59,7 +59,7 @@
     var solid = L().solid;
     var X = solid.size[0], Y = solid.size[1], Z = solid.size[2];
     var grid = $('views-grid');
-    var narrow = window.innerWidth <= 900;
+    var narrow = window.matchMedia('(max-width: 900px) and (orientation: portrait), (max-width: 900px) and (min-height: 521px)').matches;   // 세로로 쌓인 좁은 배치
     // 두 열 사이 간격 + 각 그림의 여백(12px×4) + 캡션 두 줄을 빼고 남는 자리
     var availW = grid.clientWidth - 28 - 48 - 8;
     var availH = narrow ? 220 : grid.clientHeight - 24 - 48 - 60;
@@ -163,8 +163,8 @@
     var overlaps = tb.top < rect.bottom - 4 && tb.left > rect.left && tb.top > rect.top;
     geo.block = overlaps ? { x: tb.left - rect.left - pad, y: tb.top - rect.top - pad } : null;
     var freeH = overlaps ? geo.block.y : geo.h;
-    // 가장 큰 도면(가로 ±3열, 세로 ±6행)이 여유 있게 들어가는 한 칸을 최대한 크게 잡는다
-    var s = Math.min(geo.w / (2 * 5.2 * COS30), freeH / (2 * 7.4 * 0.5));
+    // 가장 큰 도면(가로 ±4열, 4층 높이까지 세로 ±7행)이 여유 있게 들어가는 한 칸을 최대한 크게 잡는다
+    var s = Math.min(geo.w / (2 * 5.2 * COS30), freeH / (2 * 8.2 * 0.5));
     geo.s = Math.max(24, Math.min(88, s));
     geo.ox = geo.w / 2;
     geo.oy = freeH / 2;
@@ -595,7 +595,11 @@
   // ---------- 시작 ----------
   // 작도 안내: 시작할 때 한 번 띄우고, i 버튼으로 다시 연다
   var guide = $('guide');
-  function openGuide() { if (guide.showModal && !guide.open) guide.showModal(); }
+  function openGuide() {
+    if (!guide.showModal || guide.open) return;
+    guide.showModal();
+    guide.querySelector('.guide-sheet').scrollTop = 0;   // 낮은 화면에서 시작 버튼에 초점이 가도 제목부터 보이게
+  }
   guide.addEventListener('click', function (e) { if (e.target === guide) guide.close(); });
   guide.addEventListener('close', function () { board.focus({ preventScroll: true }); });
   $('info-btn').addEventListener('click', openGuide);
@@ -726,6 +730,36 @@
     for (var i = 0; i < levels.length; i++) if (!levels[i].solved) return i;
     return levels.length - 1;
   }
-  function start() { layoutBoard(); go(firstOpen()); if (!/[?&]noguide/.test(location.search)) openGuide(); }
+  // ---------- 휴대폰 세로 → 가로 안내 ----------
+  var hint = $('rotate-hint');
+  function hintShown() { return getComputedStyle(hint).display !== 'none'; }
+  try { if (sessionStorage.getItem('sip-portrait-ok')) document.documentElement.classList.add('portrait-ok'); } catch (e) {}
+  // 안드로이드 크롬처럼 전체 화면에서 방향 고정이 되는 브라우저에만 버튼을 보인다 (아이폰 사파리는 지원 안 함)
+  var canLock = document.fullscreenEnabled && screen.orientation && typeof screen.orientation.lock === 'function';
+  $('rotate-full').hidden = !canLock;
+  $('rotate-full').addEventListener('click', function () {
+    document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+      .then(function () { return screen.orientation.lock('landscape'); })
+      .catch(function () {});
+  });
+  $('rotate-skip').addEventListener('click', function () {
+    document.documentElement.classList.add('portrait-ok');
+    try { sessionStorage.setItem('sip-portrait-ok', '1'); } catch (e) {}
+    afterHint();
+  });
+  var guidePending = false;
+  function afterHint() {   // 안내가 사라지면 배치를 다시 잡고, 미뤄 둔 작도 안내를 연다
+    if (hintShown()) return;
+    layoutBoard(); renderViews();
+    if (guidePending) { guidePending = false; openGuide(); }
+  }
+  window.addEventListener('orientationchange', function () { setTimeout(afterHint, 200); });
+  window.matchMedia('(orientation: portrait)').addEventListener('change', function () { setTimeout(afterHint, 200); });
+
+  function start() {
+    layoutBoard(); go(firstOpen());
+    if (/[?&]noguide/.test(location.search)) return;
+    if (hintShown()) guidePending = true; else openGuide();
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();
