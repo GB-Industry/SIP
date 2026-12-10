@@ -20,16 +20,6 @@
 
 총 20개의 도면이 있고, 작도판 왼쪽 위 `i` 버튼으로 안내를, 스피커 버튼으로 효과음을 켜고 끌 수 있습니다.
 
-## 실행
-
-빌드 과정이 없는 정적 웹페이지(HTML/CSS/JS + SVG)입니다. 폴더에서 아무 정적 서버나 띄우면 됩니다.
-
-```bash
-python -m http.server 5180
-```
-
-그다음 브라우저에서 http://localhost:5180 을 엽니다. 효과음 파일을 불러오기 때문에 `index.html`을 파일로 바로 여는 것보다 서버로 여는 쪽을 권장합니다.
-
 ## 구성
 
 | 파일 | 내용 |
@@ -41,10 +31,5 @@ python -m http.server 5180
 | `game.js` | 입력, 그리기, 판정, 도면 넘김 |
 | `sound.js` | 효과음 (Web Audio 합성 + 연필 녹음) |
 | `DESIGN.md`, `PRODUCT.md` | 디자인 시스템과 제품 메모 |
-
-## 크레딧
-
-- 폰트: [Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum), [Gothic A1](https://fonts.google.com/specimen/Gothic+A1) (SIL Open Font License)
-- 연필 소리: freesound_community의 "pencil" (Pixabay, #29272)을 무음 구간 제거·루프 처리하여 사용
 
 © GB INDUSTRIES
