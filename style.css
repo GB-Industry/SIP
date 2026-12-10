@@ -355,7 +355,8 @@ body {
 }
 .info-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
 .info-btn:hover { color: var(--blue-800); background: var(--ink); border-color: var(--ink); }
-.sound-btn { left: 56px; }
+.levels-btn { left: 56px; }
+.sound-btn { left: 98px; }
 .sound-btn.is-off { color: var(--ink-3); }
 
 /* 작도 안내 팝업 */
@@ -414,6 +415,52 @@ kbd { font: 700 11px var(--body); padding: 1px 5px; border-radius: 4px; border: 
 .guide-go:hover { transform: translateY(-1px); }
 .guide-go:active { transform: scale(0.97); }
 
+/* 도면 목록: 승인한 도면만 등각투상도가 보이고, 아직인 도면은 빈 용지로 남는다 */
+.levels { max-width: min(94vw, 900px); }
+.levels .guide-sheet { padding-bottom: 26px; }
+.levels-side { display: flex; align-items: center; gap: 14px; }
+.levels-count { margin: 0; font: 400 15px var(--display); letter-spacing: 0.06em; color: var(--ink-2); display: flex; align-items: baseline; gap: 4px; }
+.levels-count b { font: 400 30px/1 var(--display); color: var(--ink); }
+.levels-count small { font: 500 11px var(--body); letter-spacing: 0.12em; color: var(--ink-label); margin-left: 6px; }
+.levels-close {
+  appearance: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: var(--line-2) solid var(--ink-3); background: transparent; color: var(--ink-2);
+  display: grid; place-items: center; transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+.levels-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.levels-close:hover { color: var(--blue-800); background: var(--ink); border-color: var(--ink); }
+.level-grid {
+  list-style: none; margin: 18px -6px 0 0; padding: 2px 6px 2px 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+  max-height: min(64vh, 560px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ink-3) transparent;
+}
+.lv-card {
+  appearance: none; width: 100%; margin: 0; padding: 7px 7px 8px; cursor: pointer; text-align: left;
+  display: grid; gap: 5px; color: var(--ink); font: inherit;
+  background: rgba(9, 40, 82, 0.35); border: var(--line-2) solid var(--ink-3); border-radius: 2px;
+  transition: border-color 0.15s, background 0.15s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lv-card:hover { border-color: var(--ink); background: rgba(9, 40, 82, 0.6); transform: translateY(-1px); }
+.lv-card:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.lv-card.is-current { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.lv-top { display: flex; justify-content: space-between; align-items: baseline; font: 400 12px var(--display); letter-spacing: 0.08em; color: var(--ink-label); }
+.lv-top em { font-style: normal; font: 700 10px var(--body); letter-spacing: 0.12em; color: var(--ink); }
+.lv-thumb { position: relative; display: block; aspect-ratio: 4 / 3; border: var(--line-2) solid rgba(243, 247, 255, 0.14); }
+.lv-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lv-thumb line { stroke: var(--ink); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lv-thumb line.outline { stroke-width: 2.2; }
+.lv-thumb polygon { stroke: none; }
+.lv-thumb .f-z { fill: var(--face-top); }
+.lv-thumb .f-y { fill: var(--face-front); }
+.lv-thumb .f-x { fill: var(--face-right); }
+.lv-card.is-locked .lv-thumb {   /* 아직 승인 전: 점 격자만 있는 빈 용지 */
+  background: radial-gradient(circle, rgba(243, 247, 255, 0.22) 1px, transparent 1.6px) 0 0 / 12px 10.4px;
+  display: grid; place-items: center;
+}
+.lv-card.is-locked .lv-thumb span { font: 500 11px var(--body); letter-spacing: 0.14em; color: var(--ink-label); background: var(--blue-700); padding: 2px 6px; }
+.lv-name { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lv-card.is-locked .lv-name { color: var(--ink-label); letter-spacing: 0.2em; }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 900px) {
   .sheet { padding: 34px 22px 30px 38px; }
@@ -435,6 +482,9 @@ kbd { font: 700 11px var(--body); padding: 1px 5px; border-radius: 4px; border: 
   .seal { width: 78px; height: 78px; margin-right: 12px; }
   .guide-sheet { padding: 22px 20px 20px; }
   .guide-keys { grid-template-columns: 1fr 1fr; }
+  .level-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .stamp { top: 68px; font-size: 30px; }   /* 왼쪽 위 버튼 세 개와 겹치지 않게 */
+  .levels-count b { font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

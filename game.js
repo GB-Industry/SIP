@@ -17,6 +17,33 @@
   var cur = 0;
   var tool = 'pen';
 
+  // ---------- 진행 기록 (승인한 도면을 브라우저에 기억) ----------
+  var SAVE_KEY = 'sip-progress';
+  function answerOnBoard(lv) {   // 정답 선을 작도판 가운데쯤에 놓은 사본 (복원된 도면 표시용)
+    var rows = [], cols = [];
+    lv.answer.segs.forEach(function (k) { var s = G.parseSeg(k); rows.push(s.r1, s.r2); cols.push(s.c1, s.c2); });
+    var mid = function (a) { return -Math.round((Math.min.apply(null, a) + Math.max.apply(null, a)) / 4) * 2; };   // 짝수 칸만 옮겨 격자 맞춤 유지
+    var sh = mid(rows), sc = mid(cols);
+    var out = new Set();
+    lv.answer.segs.forEach(function (k) { var s = G.parseSeg(k); out.add(G.segKey(s.c1 + sc, s.r1 + sh, s.c2 + sc, s.r2 + sh)); });
+    return out;
+  }
+  function saveProgress() {
+    try {
+      var names = levels.filter(function (lv) { return lv.solved; }).map(function (lv) { return lv.def.name; });
+      localStorage.setItem(SAVE_KEY, JSON.stringify({ solved: names }));
+    } catch (e) { /* 저장이 막힌 브라우저에서는 이번 방문 동안만 기억 */ }
+  }
+  (function loadProgress() {
+    try {
+      var data = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (!data || !data.solved) return;
+      levels.forEach(function (lv) {
+        if (data.solved.indexOf(lv.def.name) >= 0) { lv.solved = true; lv.segs = answerOnBoard(lv); }
+      });
+    } catch (e) {}
+  })();
+
   function L() { return levels[cur]; }
 
   // ---------- SVG 도우미 ----------
@@ -479,6 +506,7 @@
     if (G.sameDrawing(lv.segs, lv.answer.segs)) {
       lv.solved = true;
       lv.justSolved = true;
+      saveProgress();
       st.style.animationDelay = (lv.answer.segs.size * TRACE_STEP + 0.5) + 's';
       Sfx.trace(lv.answer.segs.size, TRACE_STEP);
       Sfx.approve(lv.answer.segs.size * TRACE_STEP + 0.5 + 0.12);   // 도장 애니메이션이 내려앉는 순간
@@ -611,7 +639,8 @@
   $('next').addEventListener('click', function () { turnTo(target() + 1); });
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input, textarea')) return;
-    if (guide.open) return;
+    if (guide.open || levelsDlg.open) return;
+    if ((e.key === 'l' || e.key === 'L') && !e.ctrlKey && !e.metaKey) { openLevels(); return; }
     if (e.key === 'Escape' && !confirmBox.hidden) { closeConfirm(true); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
     else if (e.key === 'p' || e.key === 'P') setTool('pen');
@@ -624,6 +653,79 @@
     rt = setTimeout(function () { layoutBoard(); renderViews(); }, 120);
   });
 
-  function start() { layoutBoard(); go(0); if (!/[?&]noguide/.test(location.search)) openGuide(); }
+  // ---------- 도면 목록 ----------
+  var levelsDlg = $('levels');
+  function thumbSvg(lv) {
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    var P = function (c, r) { return [c * COS30, r * 0.5]; };
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    lv.answer.segs.forEach(function (k) {
+      var s = G.parseSeg(k);
+      [P(s.c1, s.r1), P(s.c2, s.r2)].forEach(function (p) {
+        minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
+      });
+    });
+    // 4:3 칸에 가운데 맞춤 (여백 14%)
+    var w = maxX - minX, h = maxY - minY, pad = 0.14;
+    var W = Math.max(w, h * 4 / 3) * (1 + 2 * pad), H = W * 3 / 4;
+    svg.setAttribute('viewBox', [(minX + maxX) / 2 - W / 2, (minY + maxY) / 2 - H / 2, W, H].join(' '));
+    Object.keys(lv.answer.cells).forEach(function (key) {
+      var parts = key.split('|');
+      var pts = G.triVerts(parts[0], +parts[1], +parts[2]).map(function (v) { return P(v[0], v[1]).join(','); }).join(' ');
+      el('polygon', { class: 'f-' + lv.answer.cells[key].face.axis, points: pts }, svg);
+    });
+    lv.answer.segs.forEach(function (k) {
+      var s = G.parseSeg(k), a = P(s.c1, s.r1), b = P(s.c2, s.r2);
+      el('line', { class: lv.answer.outline.has(k) ? 'outline' : '', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, svg);
+    });
+    return svg;
+  }
+  function openLevels() {
+    if (levelsDlg.open) return;
+    closeConfirm();
+    var grid = $('level-grid');
+    grid.innerHTML = '';
+    var done = 0, here = target(), focusBtn = null;
+    levels.forEach(function (lv, i) {
+      if (lv.solved) done++;
+      var li = document.createElement('li');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lv-card' + (lv.solved ? ' is-solved' : ' is-locked') + (i === here ? ' is-current' : '');
+      var no = (i + 1 < 10 ? '0' : '') + (i + 1);
+      b.setAttribute('aria-label', (i + 1) + '번 도면' + (lv.solved ? ', ' + lv.def.name + ', 승인됨' : ', 미작성') + (i === here ? ', 지금 도면' : ''));
+      if (i === here) b.setAttribute('aria-current', 'true');
+      var top = document.createElement('span');
+      top.className = 'lv-top';
+      top.innerHTML = '<span>No.' + no + '</span>' + (lv.solved ? '<em>승인</em>' : '');
+      var th = document.createElement('span');
+      th.className = 'lv-thumb';
+      if (lv.solved) th.appendChild(thumbSvg(lv)); else th.innerHTML = '<span>미작성</span>';
+      var nm = document.createElement('span');
+      nm.className = 'lv-name';
+      nm.textContent = lv.solved ? lv.def.name : '? ? ?';
+      b.appendChild(top); b.appendChild(th); b.appendChild(nm);
+      b.addEventListener('click', function () { levelsDlg.close(); turnTo(i); });
+      li.appendChild(b);
+      grid.appendChild(li);
+      if (i === here) focusBtn = b;
+    });
+    $('levels-done').textContent = done;
+    $('levels-total').textContent = levels.length;
+    Sfx.sheet();
+    levelsDlg.showModal();
+    if (focusBtn) { focusBtn.focus({ preventScroll: true }); focusBtn.scrollIntoView({ block: 'nearest' }); }
+  }
+  $('levels-btn').addEventListener('click', openLevels);
+  $('levels-close').addEventListener('click', function () { levelsDlg.close(); });
+  levelsDlg.addEventListener('click', function (e) { if (e.target === levelsDlg) levelsDlg.close(); });
+  levelsDlg.addEventListener('close', function () { board.focus({ preventScroll: true }); });
+
+  function firstOpen() {   // 이어서 하기: 아직 승인 안 된 첫 도면부터
+    for (var i = 0; i < levels.length; i++) if (!levels[i].solved) return i;
+    return levels.length - 1;
+  }
+  function start() { layoutBoard(); go(firstOpen()); if (!/[?&]noguide/.test(location.search)) openGuide(); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
 })();

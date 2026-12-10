@@ -6,7 +6,7 @@
 <title>SIP — Sketch Isometric Puzzles · 세 투상도를 보고 등각투상도 그리기</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -17,6 +17,8 @@
     <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-index" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.2v.1"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
@@ -57,6 +59,7 @@
       <svg id="board" class="board" tabindex="0" aria-label="등각 점 격자. 끌어서 선을 그립니다."></svg>
       <div class="stamp" id="stamp" aria-hidden="true"></div>
       <button class="info-btn" id="info-btn" aria-label="작도 안내 다시 보기" title="작도 안내"><svg><use href="#i-info"/></svg></button>
+      <button class="info-btn levels-btn" id="levels-btn" aria-label="도면 목록" title="도면 목록 (L)" aria-haspopup="dialog"><svg><use href="#i-index"/></svg></button>
       <button class="info-btn sound-btn" id="sound-btn" aria-label="효과음" aria-pressed="true"><svg><use href="#i-sound"/></svg></button>
     </section>
 
@@ -93,6 +96,22 @@
   <p class="maker"><span class="maker-logo" role="img" aria-label="GB INDUSTRIES 로고"></span><b>GB INDUSTRIES</b><span aria-hidden="true">· THIRD ANGLE PROJECTION</span></p>
 </div>
 
+<dialog class="guide levels" id="levels" aria-labelledby="levels-title">
+  <div class="guide-sheet">
+    <header class="guide-head">
+      <div>
+        <span class="guide-kicker">도면 목록 · DRAWING INDEX</span>
+        <h2 id="levels-title">도면 목록</h2>
+      </div>
+      <div class="levels-side">
+        <p class="levels-count"><b id="levels-done">0</b> / <span id="levels-total">0</span><small>승인</small></p>
+        <button class="levels-close" id="levels-close" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <ol class="level-grid" id="level-grid"></ol>
+  </div>
+</dialog>
+
 <dialog class="guide" id="guide" aria-labelledby="guide-title">
   <form method="dialog" class="guide-sheet">
     <header class="guide-head">
@@ -120,9 +139,9 @@
   </form>
 </dialog>
 
-<script src="geometry.js?v=13"></script>
-<script src="puzzles.js?v=13"></script>
-<script src="sound.js?v=13"></script>
-<script src="game.js?v=13"></script>
+<script src="geometry.js?v=16"></script>
+<script src="puzzles.js?v=16"></script>
+<script src="sound.js?v=16"></script>
+<script src="game.js?v=16"></script>
 </body>
 </html>

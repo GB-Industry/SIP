@@ -291,3 +291,17 @@ Every effect is synthesised with Web Audio in `sound.js` (`window.Sfx`). The gam
 - **Reject:** a dull thud and two falling notes.
 
 The speaker button next to the i button turns sound on and off. The choice is saved in `localStorage` under the key `iso-sound`.
+
+## Drawing index (도면 목록)
+
+The drawing index is a `dialog.guide.levels` that reuses the guide sheet. It opens from the grid button at the top left of the board (the round buttons are i, index and sound, 42px apart) or with the `L` key.
+
+- **Grid:** 6 columns, or 3 at ≤900px.
+- **Card:** No.NN at top left, a 승인 tag when solved, a 4:3 thumbnail, and the name below.
+- **Solved thumbnail:** the answer's isometric view, drawn with the board's face tints and outline weights.
+- **Unsolved thumbnail:** a dotted blank sheet labelled 미작성, with the name shown as "? ? ?".
+- **Current sheet:** a double ink border.
+- **Navigation:** clicking a card closes the index and turns to that sheet.
+
+On small screens the approval stamp sits 68px from the top of the board so it clears the three buttons.
+
