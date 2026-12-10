@@ -736,6 +736,22 @@
   try { if (sessionStorage.getItem('sip-portrait-ok')) document.documentElement.classList.add('portrait-ok'); } catch (e) {}
   // 안드로이드 크롬처럼 전체 화면에서 방향 고정이 되는 브라우저에만 버튼을 보인다 (아이폰 사파리는 지원 안 함)
   var canLock = document.fullscreenEnabled && screen.orientation && typeof screen.orientation.lock === 'function';
+  // 카카오톡 안의 브라우저는 (특히 아이폰에서) 화면이 가로로 돌아가지 않는다 → 기본 브라우저(사파리·크롬)로 넘겨 준다
+  var ua = navigator.userAgent;
+  var inKakao = /KAKAOTALK/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (inKakao) {
+    $('rotate-tip').textContent = '카카오톡 안에서는 화면이 가로로 돌아가지 않을 수 있어요. 아래 버튼으로 ' + (isIOS ? '사파리' : '기본 브라우저') + '에서 열어 주세요.';
+    $('rotate-ext').textContent = (isIOS ? '사파리' : '기본 브라우저') + '로 열기';
+    $('rotate-ext').hidden = false;
+    $('rotate-ext').addEventListener('click', function () {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+    });
+    canLock = false;
+  } else if (isIOS) {
+    canLock = false;   // 아이폰 사파리는 전체 화면·방향 고정을 지원하지 않는다
+    $('rotate-tip').textContent = '돌려도 그대로라면 제어 센터에서 화면 방향 잠금(자물쇠 아이콘)을 꺼 주세요.';
+  }
   $('rotate-full').hidden = !canLock;
   $('rotate-full').addEventListener('click', function () {
     document.documentElement.requestFullscreen({ navigationUI: 'hide' })

@@ -570,6 +570,8 @@ kbd { font: 700 11px var(--body); padding: 1px 5px; border-radius: 4px; border: 
 .rotate-hint h2 { margin: 0; font: 400 26px/1.25 var(--display); }
 .rotate-hint p#rotate-desc { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
 .rotate-full { margin: 24px auto 0; }
+.rotate-full + .rotate-full { margin-top: 12px; }
+.rotate-hint [hidden] { display: none; }   /* .guide-go의 display:block이 hidden 속성을 덮지 않게 */
 .rotate-skip {
   appearance: none; margin-top: 18px; padding: 8px 12px; border: 0; background: transparent; cursor: pointer;
   font: 500 13px var(--body); color: var(--ink-label); text-decoration: underline; text-underline-offset: 4px;
