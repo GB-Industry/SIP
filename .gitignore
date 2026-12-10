@@ -1,0 +1,11 @@
+# 원본 녹음 (게임은 다듬은 assets/pencil-loop.mp3만 쓴다)
+freesound_community-pencil-*.mp3
+
+# 디자인 작업용 임시 파일
+.impeccable/questions/
+.impeccable/review/
+
+# OS / 편집기
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:40:00Z",
+  "title": "Design System: SIP",
+  "extensions": {
+    "colorMeta": {
+      "blue-900": {
+        "role": "neutral",
+        "displayName": "Table Blue",
+        "canonical": "#062641",
+        "tonalRamp": [
+          "#031424",
+          "#062641",
+          "#09304f",
+          "#0b385f",
+          "#114672",
+          "#2d6390",
+          "#6f97ba",
+          "#c3d5e6"
+        ]
+      },
+      "blue-800": {
+        "role": "neutral",
+        "displayName": "Prussian Shadow",
+        "canonical": "#09304f",
+        "tonalRamp": [
+          "#031424",
+          "#062641",
+          "#09304f",
+          "#0b385f",
+          "#114672",
+          "#2d6390",
+          "#6f97ba",
+          "#c3d5e6"
+        ]
+      },
+      "blue-700": {
+        "role": "neutral",
+        "displayName": "Prussian Ground",
+        "canonical": "#0b385f",
+        "tonalRamp": [
+          "#031424",
+          "#062641",
+          "#09304f",
+          "#0b385f",
+          "#114672",
+          "#2d6390",
+          "#6f97ba",
+          "#c3d5e6"
+        ]
+      },
+      "blue-600": {
+        "role": "neutral",
+        "displayName": "Prussian Lift",
+        "canonical": "#114672",
+        "tonalRamp": [
+          "#031424",
+          "#062641",
+          "#09304f",
+          "#0b385f",
+          "#114672",
+          "#2d6390",
+          "#6f97ba",
+          "#c3d5e6"
+        ]
+      },
+      "titleblock-wash": {
+        "role": "neutral",
+        "displayName": "Title Block Wash",
+        "canonical": "rgba(12, 44, 98, 0.86)",
+        "tonalRamp": [
+          "#061733",
+          "#0a2450",
+          "#0c2c62",
+          "#1a3c76",
+          "#30548c",
+          "#5677a8",
+          "#8fa7c9",
+          "#d0dceb"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "White Ink",
+        "canonical": "#f3f7ff",
+        "tonalRamp": [
+          "rgba(243, 247, 255, 0.11)",
+          "rgba(243, 247, 255, 0.16)",
+          "rgba(243, 247, 255, 0.3)",
+          "rgba(243, 247, 255, 0.5)",
+          "rgba(243, 247, 255, 0.72)",
+          "rgba(243, 247, 255, 0.78)",
+          "#dbe6fa",
+          "#f3f7ff"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Thinned Ink",
+        "canonical": "rgba(243, 247, 255, 0.78)"
+      },
+      "ink-label": {
+        "role": "neutral",
+        "displayName": "Label Ink",
+        "canonical": "rgba(243, 247, 255, 0.72)"
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Half Ink (lines only)",
+        "canonical": "rgba(243, 247, 255, 0.5)"
+      },
+      "ink-ghost": {
+        "role": "neutral",
+        "displayName": "Ghost Ink",
+        "canonical": "rgba(243, 247, 255, 0.11)"
+      },
+      "face-top": {
+        "role": "tertiary",
+        "displayName": "Top Face Tint",
+        "canonical": "rgba(243, 247, 255, 0.5)"
+      },
+      "face-front": {
+        "role": "tertiary",
+        "displayName": "Front Face Tint",
+        "canonical": "rgba(243, 247, 255, 0.3)"
+      },
+      "face-right": {
+        "role": "tertiary",
+        "displayName": "Right Face Tint",
+        "canonical": "rgba(243, 247, 255, 0.16)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Instruction heading at the top of the views panel."
+      },
+      "headline": {
+        "displayName": "Sheet Name",
+        "purpose": "The sheet name in the title block."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "승인 and 반려 stamps only."
+      },
+      "title": {
+        "displayName": "Drawing Lettering",
+        "purpose": "View captions, sheet-cell numerals, list markers; leader note at 19px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text; tabular numerals, keep-all word breaking."
+      },
+      "notes": {
+        "displayName": "Notes",
+        "purpose": "Numbered notes (주기) and the line legend."
+      },
+      "value": {
+        "displayName": "Field Value",
+        "purpose": "Title-block field values."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "The 확인 button."
+      },
+      "tool": {
+        "displayName": "Tool Label",
+        "purpose": "Labels under tool icons."
+      },
+      "label": {
+        "displayName": "Field Label",
+        "purpose": "Title-block field names and the stamp subline."
+      }
+    },
+    "lineWeights": [
+      {
+        "name": "line-1",
+        "value": "2.2px",
+        "purpose": "Heavy: frame, panel dividers, visible edges, current sheet cell."
+      },
+      {
+        "name": "line-2",
+        "value": "1px",
+        "purpose": "Fine: outer border, cell dividers, ticks, sheet-cell borders."
+      },
+      {
+        "name": "hidden",
+        "value": "1.4px dashed 5 4",
+        "purpose": "Hidden edges in the views and the legend."
+      },
+      {
+        "name": "board-stroke",
+        "value": "3px round",
+        "purpose": "Player strokes on the board."
+      },
+      {
+        "name": "ink-outline",
+        "value": "3.4px",
+        "purpose": "Silhouette edges in the solve reveal."
+      },
+      {
+        "name": "ink-interior",
+        "value": "1.8px",
+        "purpose": "Interior edges in the solve reveal."
+      }
+    ],
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Stamp landing, face wash-in, 확인 letter-spacing on hover."
+      },
+      {
+        "name": "ease-demo",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Tutorial demo stroke, 2.6s loop after 0.6s."
+      },
+      {
+        "name": "ink-trace",
+        "value": "0.16s linear, stagger 0.07s per edge",
+        "purpose": "Solve reveal: edges re-inked top to bottom."
+      },
+      {
+        "name": "face-in",
+        "value": "0.7s",
+        "purpose": "Face tints wash in after the last edge."
+      },
+      {
+        "name": "stamp",
+        "value": "0.4s, scale 1.6 to 1 at -8deg",
+        "purpose": "Verdict stamp landing."
+      },
+      {
+        "name": "shake",
+        "value": "0.36s ease-out, -5/4/-2px",
+        "purpose": "Rejection shake."
+      },
+      {
+        "name": "state",
+        "value": "0.15s",
+        "purpose": "Tool and button background/colour changes; dot growth (ease-out)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "touch",
+        "value": "(pointer: coarse)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tool Row",
+      "kind": "button",
+      "refersTo": "button-tool",
+      "description": "Title-block tool cells: stroked icon over label; the selected tool inverts.",
+      "html": "<div class=\"ds-tools\"><button class=\"ds-tool is-on\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z\"/><path d=\"M14 6.6l3.4 3.4\"/></svg><span>그리기</span></button><button class=\"ds-tool\"><svg viewBox=\"0 0 24 24\"><path d=\"M8.5 19.5h11\"/><path d=\"M3.9 14.1l9.2-9.2a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8l-8.4 8.4H7.4l-3.5-3.5a1.2 1.2 0 0 1 0-1.7z\"/><path d=\"M9 9l6 6\"/></svg><span>지우기</span></button><button class=\"ds-tool\" disabled><svg viewBox=\"0 0 24 24\"><path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/></svg><span>되돌리기</span></button></div>",
+      "css": ".ds-tools { display: grid; grid-template-columns: repeat(3, 1fr); background: #0b385f; border: 1px solid rgba(243,247,255,0.5); } .ds-tool { appearance: none; border: 0; background: transparent; color: var(--ink-2, rgba(243,247,255,0.78)); font: 500 13px 'Gothic A1', 'Malgun Gothic', sans-serif; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: background 0.15s, color 0.15s; } .ds-tool + .ds-tool { border-left: 1px solid var(--ink-3, rgba(243,247,255,0.5)); } .ds-tool svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ds-tool:hover { color: var(--ink, #f3f7ff); background: rgba(243,247,255,0.06); } .ds-tool:focus-visible { outline: 2px dashed var(--ink, #f3f7ff); outline-offset: 3px; } .ds-tool.is-on { color: var(--blue-800, #09304f); background: var(--ink, #f3f7ff); } .ds-tool:disabled { opacity: 0.35; cursor: default; background: transparent; }"
+    },
+    {
+      "name": "Title Block (표제란)",
+      "kind": "card",
+      "refersTo": "titleblock",
+      "description": "The drawing's title block as control panel: ruled rows of labelled fields.",
+      "html": "<aside class=\"ds-tb\"><div class=\"ds-tb-row ds-tb-title\"><span class=\"ds-tb-label\">도면명</span><strong class=\"ds-tb-name\">각재</strong></div><div class=\"ds-tb-row ds-tb-meta\"><div><span class=\"ds-tb-label\">도번</span><span class=\"ds-tb-val\">01 / 06</span></div><div><span class=\"ds-tb-label\">투상법</span><span class=\"ds-tb-val\">3각법</span></div><div><span class=\"ds-tb-label\">척도</span><span class=\"ds-tb-val\">NTS</span></div><div><span class=\"ds-tb-label\">상태</span><span class=\"ds-tb-val\">작성 중</span></div></div></aside>",
+      "css": ".ds-tb { width: min(100%, 430px); color: var(--ink, #f3f7ff); background: rgba(12, 44, 98, 0.86); border-top: 2.2px solid var(--ink, #f3f7ff); border-left: 2.2px solid var(--ink, #f3f7ff); font-family: 'Gothic A1', 'Malgun Gothic', sans-serif; font-variant-numeric: tabular-nums; } .ds-tb-row { border-bottom: 1px solid var(--ink-3, rgba(243,247,255,0.5)); } .ds-tb-row:last-child { border-bottom: 0; } .ds-tb-label { display: block; font-size: 11px; letter-spacing: 0.04em; color: var(--ink-label, rgba(243,247,255,0.72)); } .ds-tb-title { padding: 6px 12px 5px; display: flex; align-items: baseline; gap: 12px; } .ds-tb-title .ds-tb-label { display: inline; } .ds-tb-name { font: 400 22px/1.15 'Gowun Dodum', 'Gothic A1', sans-serif; } .ds-tb-meta { display: grid; grid-template-columns: 1fr 1fr 0.8fr 1fr; } .ds-tb-meta > div { padding: 4px 12px 5px; } .ds-tb-meta > div + div { border-left: 1px solid var(--ink-3, rgba(243,247,255,0.5)); } .ds-tb-val { font: 700 14px 'Gothic A1', 'Malgun Gothic', sans-serif; letter-spacing: 0.01em; }"
+    },
+    {
+      "name": "Approval Stamp (승인)",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Rotated rubber stamp with a double border; lands with a scale-in.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stamp\">승인<small>01 / 06</small></div></div>",
+      "css": ".ds-stage { background: #0b385f; padding: 32px; } .ds-stamp { display: inline-block; position: relative; font: 400 46px/1 'Gowun Dodum', 'Gothic A1', sans-serif; letter-spacing: 0.12em; padding: 10px 18px 8px; border: 3px double var(--ink, #f3f7ff); border-radius: 6px; color: var(--ink, #f3f7ff); transform: rotate(-8deg); animation: ds-stamp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; } .ds-stamp small { display: block; font: 11px 'Gothic A1', sans-serif; letter-spacing: 0.06em; margin-top: 6px; color: var(--ink-2, rgba(243,247,255,0.78)); text-align: center; } @keyframes ds-stamp { from { opacity: 0; transform: rotate(-8deg) scale(1.6); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }"
+    },
+    {
+      "name": "Rejection Stamp (반려)",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "Same stamp in thinned ink with a single border and a diagonal strike; differs by shape, not colour.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stamp-reject\">반려</div></div>",
+      "css": ".ds-stage { background: #0b385f; padding: 32px; } .ds-stamp-reject { display: inline-block; position: relative; font: 400 46px/1 'Gowun Dodum', 'Gothic A1', sans-serif; letter-spacing: 0.12em; padding: 10px 18px 8px; border: 2px solid var(--ink-2, rgba(243,247,255,0.78)); border-radius: 6px; color: var(--ink-2, rgba(243,247,255,0.78)); transform: rotate(-8deg); } .ds-stamp-reject::after { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; border-top: 2px solid var(--ink-2, rgba(243,247,255,0.78)); transform: rotate(-14deg); }"
+    },
+    {
+      "name": "Orthographic View",
+      "kind": "custom",
+      "description": "A view with face-tint silhouette, heavy visible edges, dashed hidden line, outside unit ticks and caption.",
+      "html": "<figure class=\"ds-view\"><svg width=\"144\" height=\"96\" viewBox=\"-12 -12 144 96\"><g class=\"ticks\"><line x1=\"0\" y1=\"76\" x2=\"0\" y2=\"81\"/><line x1=\"40\" y1=\"76\" x2=\"40\" y2=\"81\"/><line x1=\"80\" y1=\"76\" x2=\"80\" y2=\"81\"/><line x1=\"120\" y1=\"76\" x2=\"120\" y2=\"81\"/><line x1=\"-4\" y1=\"0\" x2=\"-9\" y2=\"0\"/><line x1=\"-4\" y1=\"36\" x2=\"-9\" y2=\"36\"/><line x1=\"-4\" y1=\"72\" x2=\"-9\" y2=\"72\"/></g><path class=\"face\" d=\"M0 0h120v72H0z\"/><line class=\"hid\" x1=\"80\" y1=\"0\" x2=\"80\" y2=\"72\"/><path class=\"vis\" d=\"M0 0h120v72H0z\" fill=\"none\"/></svg><figcaption>정면도</figcaption></figure>",
+      "css": ".ds-view { margin: 0; padding: 24px; background: #0b385f; display: inline-flex; flex-direction: column; gap: 8px; } .ds-view svg { overflow: visible; } .ds-view .ticks { stroke: rgba(243,247,255,0.5); stroke-width: 1; } .ds-view .face { fill: rgba(243,247,255,0.3); opacity: 0.55; } .ds-view .vis { stroke: #f3f7ff; stroke-width: 2.2; stroke-linecap: square; } .ds-view .hid { stroke: rgba(243,247,255,0.78); stroke-width: 1.4; stroke-dasharray: 5 4; } .ds-view figcaption { font: 15px 'Gowun Dodum', 'Gothic A1', sans-serif; color: rgba(243,247,255,0.78); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cyanotype Sheet",
+    "overview": "Every screen is one blueprint sheet lying on a drafting table. The ground is a mottled Prussian blue print, and everything on it is white ink: frame lines, lettering, the player's strokes, and the translucent face tints of solids. Controls are not app chrome. They are the parts of a drawing sheet: a bordered frame with zone ticks, a title block (표제란) whose fields and cells double as the control panel, numbered sheet cells as the pager, and a rubber stamp as the verdict.\n\nDensity is that of a working drawing: large calm fields of blue, with information packed into ruled cells at the edges. Hierarchy comes from line weight and ink opacity, never from a second hue. The one inversion in the system, solid white ink with blue lettering, marks the active state: the chosen tool and the 확인 button.\n\nMotion reads as drafting: lines are inked on stroke by stroke, faces wash in after the edges, and the stamp lands with a short overshoot.",
+    "keyCharacteristics": [
+      "Monochrome: Prussian blue ground, white ink at graded opacities, no other hue.",
+      "Two line weights carry structure: heavy outlines (2.2px) and fine rules (1px).",
+      "Three face tints (top lightest, front middle, right faintest) shade every solid, in views and on the board alike.",
+      "Square corners everywhere except the stamp.",
+      "Hand-lettered Gowun Dodum for drawing lettering; Gothic A1 for fields and controls."
+    ],
+    "rules": [
+      {
+        "name": "The One Print Rule",
+        "body": "No hue but Prussian blue and white ink. State, success and failure are expressed by line weight, opacity, inversion and the stamp's shape, never by colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Half-Ink Is For Lines Rule",
+        "body": "`ink-3` draws rules and ticks; it is never a text colour. The faintest text is `ink-label`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Face Law Rule",
+        "body": "Any solid, in any view, is shaded top > front > right using the three face tints and nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Hands Rule",
+        "body": "Gowun Dodum is what the drafter letters onto the drawing; Gothic A1 is what was printed on the form. Bold exists only in Gothic A1, for values and the 확인 command.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Not Shadow Rule",
+        "body": "Separate things with a heavier rule or a fainter ink, never with a drop shadow or blur.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Outlines and frames are heavy (2.2px); dividers, borders and ticks are fine (1px). Do not introduce a third structural weight.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** draw every new element in white ink on the Prussian ground, choosing opacity by role: `ink` primary, `ink-2` secondary, `ink-label` smallest text, `ink-3` rules, `ink-ghost` lattice.",
+      "**Do** use the two line weights (2.2px and 1px) for structure, and the dashed 1.4px line only for hidden edges and focus.",
+      "**Do** shade solids top > front > right with `face-top`, `face-front`, `face-right`.",
+      "**Do** put controls into ruled cells of the title block, divided by fine rules, rather than floating buttons.",
+      "**Do** signal the active or primary control by inversion (white-ink fill, `blue-800` lettering).",
+      "**Do** keep right and wrong distinguishable without colour: double border versus strike-through, 승인 versus 반려.",
+      "**Do** honour `prefers-reduced-motion`: reveals render finished and the tutorial demo stays drawn."
+    ],
+    "donts": [
+      "**Don't** introduce any hue other than Prussian blue and white ink, including red for errors or green for success.",
+      "**Don't** use drop shadows, blur or glows for depth.",
+      "**Don't** round corners on frames, cells or buttons; the stamp is the only rounded object.",
+      "**Don't** set text in `ink-3`; it is a line colour.",
+      "**Don't** draw grid lines or ticks inside the silhouette of a view; unit ticks sit outside."
+    ]
+  }
+}
