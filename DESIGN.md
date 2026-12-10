@@ -317,4 +317,4 @@ On small screens the approval stamp sits 68px from the top of the board so it cl
   - "세로로 계속하기" dismisses the hint for the session (`sessionStorage` key `sip-portrait-ok`) and falls back to the stacked portrait layout.
   - While the hint is up, the guide dialog waits.
 - **Board scale:** the board cell is sized so the tallest levels (4 high, ±7 rows) fit.
-
+- **Visible height:** layout heights use `--app-h`, which an inline head script sets from `window.innerHeight` on resize and orientation change, not `100vh`. In-app browsers such as KakaoTalk's leave their own top and bottom bars out of `100vh`, so a `100vh` page gets cut off there. The viewport meta uses `viewport-fit=cover`, and the landscape sheet pads to `env(safe-area-inset-*)` so the notch and home bar don't cover anything.

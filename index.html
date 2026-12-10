@@ -2,11 +2,20 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  /* 실제로 보이는 높이를 --app-h로 넘긴다. 카카오톡 같은 앱 내 브라우저는 위아래 막대를 100vh에 넣지 않아 화면이 잘리기 때문 */
+  (function () {
+    var set = function () { document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px'); };
+    set();
+    window.addEventListener('resize', set);
+    window.addEventListener('orientationchange', function () { setTimeout(set, 250); });
+  })();
+</script>
 <title>SIP — Sketch Isometric Puzzles · 세 투상도를 보고 등각투상도 그리기</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -157,9 +166,9 @@
   </form>
 </dialog>
 
-<script src="geometry.js?v=22"></script>
-<script src="puzzles.js?v=22"></script>
-<script src="sound.js?v=22"></script>
-<script src="game.js?v=22"></script>
+<script src="geometry.js?v=23"></script>
+<script src="puzzles.js?v=23"></script>
+<script src="sound.js?v=23"></script>
+<script src="game.js?v=23"></script>
 </body>
 </html>
