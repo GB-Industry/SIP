@@ -736,18 +736,31 @@
   try { if (sessionStorage.getItem('sip-portrait-ok')) document.documentElement.classList.add('portrait-ok'); } catch (e) {}
   // 안드로이드 크롬처럼 전체 화면에서 방향 고정이 되는 브라우저에만 버튼을 보인다 (아이폰 사파리는 지원 안 함)
   var canLock = document.fullscreenEnabled && screen.orientation && typeof screen.orientation.lock === 'function';
-  // 카카오톡 안의 브라우저는 (특히 아이폰에서) 화면이 가로로 돌아가지 않는다 → 기본 브라우저(사파리·크롬)로 넘겨 준다
+  // 메신저·SNS 앱 안의 브라우저(카카오톡, 인스타그램 DM 등)는 앱 자체가 세로 고정이라
+  // 휴대폰을 돌려도 가로로 바뀌지 않는다 → 사파리·크롬 같은 기본 브라우저로 넘겨 준다
   var ua = navigator.userAgent;
-  var inKakao = /KAKAOTALK/i.test(ua);
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if (inKakao) {
-    $('rotate-tip').textContent = '카카오톡 안에서는 화면이 가로로 돌아가지 않을 수 있어요. 아래 버튼으로 ' + (isIOS ? '사파리' : '기본 브라우저') + '에서 열어 주세요.';
-    $('rotate-ext').textContent = (isIOS ? '사파리' : '기본 브라우저') + '로 열기';
+  var inApps = [
+    [/KAKAOTALK/i, '카카오톡'], [/Instagram/i, '인스타그램'], [/FBAN|FBAV|FB_IAB/i, '페이스북'],
+    [/Threads|Barcelona/i, '스레드'], [/\bLine\//i, '라인'], [/NAVER\(inapp/i, '네이버 앱'],
+    [/DaumApps/i, '다음 앱'], [/everytimeApp/i, '에브리타임'], [/Twitter/i, 'X(트위터)'], [/; wv\)/, '앱']
+  ];
+  var inApp = null;
+  inApps.some(function (a) { if (a[0].test(ua)) { inApp = a[1]; return true; } return false; });
+  var browser = isIOS ? '사파리' : '크롬';
+  if (inApp) {
+    canLock = false;
+    var isKakao = inApp === '카카오톡';
+    $('rotate-tip').textContent = inApp + ' 안에서는 휴대폰을 돌려도 가로로 바뀌지 않아요. 아래 버튼으로 ' + browser + '에서 열어 주세요.' +
+      (isKakao ? '' : ' 버튼이 안 되면 오른쪽 위 ··· 메뉴에서 \u2018외부 브라우저에서 열기\u2019를 눌러 주세요.');
+    $('rotate-ext').textContent = browser + '로 열기';
     $('rotate-ext').hidden = false;
     $('rotate-ext').addEventListener('click', function () {
-      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+      var url = location.href;
+      if (isKakao) location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      else if (isIOS) location.href = 'x-safari-' + url;   // iOS 17 이상: 사파리로 바로 연다
+      else location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
     });
-    canLock = false;
   } else if (isIOS) {
     canLock = false;   // 아이폰 사파리는 전체 화면·방향 고정을 지원하지 않는다
     $('rotate-tip').textContent = '돌려도 그대로라면 제어 센터에서 화면 방향 잠금(자물쇠 아이콘)을 꺼 주세요.';

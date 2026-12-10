@@ -319,6 +319,7 @@ On small screens the approval stamp sits 68px from the top of the board so it cl
 - **Board scale:** the board cell is sized so the tallest levels (4 high, ±7 rows) fit.
 - **Visible height:** layout heights use `--app-h`, which an inline head script sets from `window.innerHeight` on resize and orientation change, not `100vh`. In-app browsers such as KakaoTalk's leave their own top and bottom bars out of `100vh`, so a `100vh` page gets cut off there. The viewport meta uses `viewport-fit=cover`, and the landscape sheet pads to `env(safe-area-inset-*)` so the notch and home bar don't cover anything.
 - **Rotate hint per environment:**
+  - **Other in-app browsers** (Instagram, Facebook, Threads, LINE, the NAVER and Daum apps, Everytime, X, generic Android `wv`): the button opens the page in Safari (`x-safari-https://…`, iOS 17+) or Chrome (`intent://…;package=com.android.chrome`). If the button does nothing, the hint also points to the app's ··· menu → '외부 브라우저에서 열기'.
   - **KakaoTalk in-app browser** (UA contains `KAKAOTALK`): this browser cannot rotate, at least on iPhone. The hint shows a '사파리로 열기' button (on Android, '기본 브라우저로 열기') that goes to `kakaotalk://web/openExternal?url=…`.
   - **iPhone Safari:** no fullscreen button. A tip says to turn off the orientation lock in Control Center.
   - **Android browsers:** the '가로 전체 화면' button.
