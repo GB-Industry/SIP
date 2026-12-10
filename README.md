@@ -1,37 +1,41 @@
 # SIP — Sketch Isometric Puzzles
 
-세 개의 투상도(평면도·정면도·우측면도)를 읽고, 등각 격자 위에 그 입체의 **등각투상도**를 그려 맞히는 웹 퍼즐 게임입니다.
-청사진(Blueprint) 도면 위에서 실제로 제도하는 느낌으로 만들었습니다.
+A web puzzle game where you read three orthographic views (top, front and right side) and draw the matching **isometric drawing** of the solid on an isometric dot grid.
+It is styled as a blueprint sheet, so playing feels like drafting by hand.
 
-![SIP 게임 화면](assets/screenshot.png)
+**Play:** https://gb-industry.github.io/SIP/
 
-## 플레이 방법
+![SIP gameplay](assets/screenshot.png)
 
-1. 왼쪽의 세 투상도(3각법)를 보고 입체의 모양을 떠올립니다.
-2. 오른쪽 작도판에서 점을 누른 채 끌어 선을 긋습니다. 누른 채로 점마다 방향을 바꿀 수 있습니다.
-3. 보이는 모서리만 그리면 되고, 숨은 선은 그리지 않습니다.
-4. **결재** 도장을 누르면 채점합니다. 맞으면 승인 도장이 찍히고 다음 도면으로 넘어가며, 틀리면 반려됩니다.
+## How to play
 
-| 도구 | 단축키 |
+1. Look at the three views on the left (third-angle projection) and picture the solid.
+2. On the board, press on a dot and drag to draw lines. Keep holding to change direction at any dot and continue the stroke.
+3. Draw only the visible edges. Hidden lines are left out.
+4. Press the **결재 (Submit)** stamp to check your drawing. If it is right, it gets an approval stamp and you move on to the next sheet. If not, it is rejected.
+
+| Tool | Shortcut |
 |---|---|
-| 그리기 | `P` |
-| 지우기 | `E` (또는 오른쪽 클릭·Shift+드래그) |
-| 되돌리기 | `Ctrl+Z` |
+| Draw | `P` |
+| Erase | `E` (or right-click / Shift+drag) |
+| Undo | `Ctrl+Z` |
 
-총 30개의 도면이 있습니다. 작도판 왼쪽 위 버튼으로 안내(`i`), 도면 목록(`L`), 효과음을 열고 끌 수 있습니다.
-도면 목록에는 승인한 도면의 등각투상도가 모이고, 아직 풀지 않은 도면은 빈 용지로 남습니다. 진행 기록은 브라우저에 저장되어 다시 열면 이어서 할 수 있습니다.
-휴대폰에서는 가로로 돌려서 플레이하는 것을 권장합니다 (세로로 들면 안내가 나옵니다).
+There are 30 sheets. The buttons at the top left of the board open the guide (`i`) and the drawing index (`L`), and turn sound effects on or off.
+The drawing index collects the isometric drawings of the sheets you have solved, and sheets you haven't solved stay blank. Your progress is saved in the browser, so you can pick up where you left off.
+On a phone, landscape is recommended. If you hold the phone upright, the game asks you to rotate it.
 
-## 구성
+The game's interface text is in Korean.
 
-| 파일 | 내용 |
+## Files
+
+| File | Contents |
 |---|---|
-| `index.html` | 화면 구조 |
-| `style.css` | 청사진 스타일 |
-| `geometry.js` | 등각 격자 좌표, 투상도·정답 선 계산, 채점 |
-| `puzzles.js` | 30개 도면 데이터 (높이 지도) |
-| `game.js` | 입력, 그리기, 판정, 도면 넘김, 도면 목록, 진행 기록 |
-| `sound.js` | 효과음 (Web Audio 합성 + 연필 녹음) |
-| `DESIGN.md`, `PRODUCT.md` | 디자인 시스템과 제품 메모 |
+| `index.html` | Page structure |
+| `style.css` | Blueprint styling |
+| `geometry.js` | Isometric grid coordinates, computing the views and the answer lines, and grading |
+| `puzzles.js` | Data for the 30 sheets (height maps) |
+| `game.js` | Input, drawing, grading, sheet navigation, the drawing index and saved progress |
+| `sound.js` | Sound effects (Web Audio synthesis plus a pencil recording) |
+| `DESIGN.md`, `PRODUCT.md` | Design system and product notes |
 
 © GB INDUSTRIES
