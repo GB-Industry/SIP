@@ -163,8 +163,9 @@
     var overlaps = tb.top < rect.bottom - 4 && tb.left > rect.left && tb.top > rect.top;
     geo.block = overlaps ? { x: tb.left - rect.left - pad, y: tb.top - rect.top - pad } : null;
     var freeH = overlaps ? geo.block.y : geo.h;
-    // 가장 큰 도면(가로 ±4열, 4층 높이까지 세로 ±7행)이 여유 있게 들어가는 한 칸을 최대한 크게 잡는다
-    var s = Math.min(geo.w / (2 * 5.2 * COS30), freeH / (2 * 8.2 * 0.5));
+    // 판 안쪽 여백(0.4칸)을 빼고도 가로 ±5열, 세로 ±8행의 점이 항상 보이도록 한 칸 크기를 잡는다.
+    // 4×4 판(가로 8열·세로 14행)도 위치를 옮겨 가며 놓을 수 있는 크기다.
+    var s = Math.min(geo.w / (2 * (5 * COS30 + 0.45)), freeH / (2 * (8 * 0.5 + 0.45)));
     geo.s = Math.max(24, Math.min(88, s));
     geo.ox = geo.w / 2;
     geo.oy = freeH / 2;
