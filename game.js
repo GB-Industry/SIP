@@ -748,12 +748,13 @@
   var inApp = null;
   inApps.some(function (a) { if (a[0].test(ua)) { inApp = a[1]; return true; } return false; });
   var browser = isIOS ? '사파리' : '크롬';
+  var browserRo = isIOS ? '사파리로' : '크롬으로';   // 받침 있는 '크롬'은 '으로'
   if (inApp) {
     canLock = false;
     var isKakao = inApp === '카카오톡';
     $('rotate-tip').textContent = inApp + ' 안에서는 휴대폰을 돌려도 가로로 바뀌지 않아요. 아래 버튼으로 ' + browser + '에서 열어 주세요.' +
       (isKakao ? '' : ' 버튼이 안 되면 오른쪽 위 ··· 메뉴에서 \u2018외부 브라우저에서 열기\u2019를 눌러 주세요.');
-    $('rotate-ext').textContent = browser + '로 열기';
+    $('rotate-ext').textContent = browserRo + ' 열기';
     $('rotate-ext').hidden = false;
     $('rotate-ext').addEventListener('click', function () {
       var url = location.href;
