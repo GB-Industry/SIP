@@ -596,7 +596,10 @@
     st.style.animationDelay = '0s';
     if (lv.solved) { st.innerHTML = '승인<small>APPROVED · GB INDUSTRIES</small>'; st.className = 'stamp show'; }
     $('tb-state').textContent = lv.solved ? '승인' : '작성 중';
-    if (geo.need !== boardNeed().key) layoutBoard();   // 큰 도면으로 넘어가면 격자를 다시 깐다
+    var sz = lv.solid.size, frame = document.querySelector('.frame');
+    var wideChanged = frame.classList.contains('views-wide') !== (sz[0] + sz[1] >= 8);
+    frame.classList.toggle('views-wide', sz[0] + sz[1] >= 8);   // 넓은 도면은 투상도 칸을 넓힌다 (style.css)
+    if (wideChanged || geo.need !== boardNeed().key) layoutBoard();   // 칸 너비나 필요한 범위가 바뀌면 격자를 다시 깐다
     renderViews();
     renderSegs();
     syncControls();

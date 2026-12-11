@@ -89,6 +89,8 @@ body {
     'views board'
     'views block';
 }
+/* 판이 넓은 도면(가로+깊이 8칸 이상)은 투상도 칸을 넓혀 투상도가 너무 작아지지 않게 한다 */
+.frame.views-wide { grid-template-columns: minmax(300px, 31%) minmax(0, 1fr); }
 
 /* ---------- 투상도 패널 ---------- */
 .views {
@@ -467,6 +469,7 @@ kbd { font: 700 11px var(--body); padding: 1px 5px; border-radius: 4px; border: 
     grid-template-rows: auto minmax(300px, calc(var(--app-h) * 0.48)) auto;
     grid-template-areas: 'views' 'board' 'block';
   }
+  .frame.views-wide { grid-template-columns: minmax(0, 1fr); }   /* 한 줄로 쌓는 배치에서는 넓힐 칸이 없다 */
   .board-wrap { grid-column: 1; grid-row: 2; }
   .views { border-right: 0; border-bottom: var(--line-1) solid var(--ink); gap: 10px; padding: 14px 16px; }
   .views h1 { font-size: 30px; }
@@ -499,6 +502,7 @@ kbd { font: 700 11px var(--body); padding: 1px 5px; border-radius: 4px; border: 
     grid-template-rows: minmax(0, 1fr);
     grid-template-areas: 'views board block';
   }
+  .frame.views-wide { grid-template-columns: minmax(210px, 34%) minmax(0, 1fr) 128px; }
   .views { padding: 10px 12px; gap: 6px; min-height: 0; overflow: hidden; }
   .views-head { padding-right: 40px; }
   .views h1 { font-size: 26px; }
