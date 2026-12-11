@@ -245,7 +245,7 @@ The trash tool opens a small popover above the title block (blue-800 fill, heavy
 After 승인 the sheet advances by itself once the trace and stamp have finished, plus a 1.4s hold. A ring around the seal fills over that wait. The board, views and sheet name blur slightly and slide 18px left over 0.3s, then the next sheet slides in from 22px right over 0.55s. The arrows and the seal skip the wait; reduced motion swaps instantly.
 
 ### Maker's mark (GB INDUSTRIES)
-The publisher's mark sits where a drawing's maker would: in the bottom sheet margin, between the outer border and the frame, as the hand-drawn GB monogram (a white-ink mask of assets/gb-logo.png, 10×14px) followed by GB INDUSTRIES in 11px Gothic A1 700 at 0.16em tracking and · THIRD ANGLE PROJECTION in `ink-label`. The guide repeats it top-right behind a fine divider (40px monogram, 도면 발행처), the 승인 stamp's subline reads APPROVED · GB INDUSTRIES, and the favicon is the monogram on Prussian blue. It never enters the board, views or title block.
+The publisher's mark sits where a drawing's maker would: in the bottom sheet margin, between the outer border and the frame, as the hand-drawn GB monogram (a white-ink mask of assets/gb-logo.png, 10×14px) followed by GB INDUSTRIES in 11px Gothic A1 700 at 0.16em tracking and · THIRD ANGLE PROJECTION in `ink-label`. The guide repeats it top-right behind a fine divider (40px monogram, 도면 발행처), the 승인 stamp's subline reads APPROVED · GB INDUSTRIES, and the GB monogram does not appear in the browser tab. It never enters the board, views or title block.
 
 ### Stamp (승인 / 반려)
 A rubber stamp landing top-right of the board, rotated -8deg: Stamp type in white ink inside a 3px double border, with an 11px Gothic A1 subline. It scales in from 1.6x over 0.4s on cubic-bezier(0.16, 1, 0.3, 1). Rejection (반려) is the same stamp in `ink-2` with a single 2px border and a diagonal strike, so right and wrong differ in shape, not colour; the board shakes horizontally (0.36s) with it.
@@ -323,3 +323,7 @@ On small screens the approval stamp sits 68px from the top of the board so it cl
   - **KakaoTalk in-app browser** (UA contains `KAKAOTALK`): this browser cannot rotate, at least on iPhone. The hint shows a '사파리로 열기' button (on Android, '기본 브라우저로 열기') that goes to `kakaotalk://web/openExternal?url=…`.
   - **iPhone Safari:** no fullscreen button. A tip says to turn off the orientation lock in Control Center.
   - **Android browsers:** the '가로 전체 화면' button.
+
+## App icon
+
+The tab icon and app icon show a white isometric box (1.25 × 0.85 × 0.9 cells) on a Prussian-blue rounded square. It is drawn with 4.2/64 round-capped lines and a 20% white top face. One edge, the top back edge, is left out: the box is a drawing waiting for its last line. Files: assets/favicon.svg, favicon.png (32), apple-touch-icon.png (180), icon-512.png.
