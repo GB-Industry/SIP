@@ -154,6 +154,12 @@
     return true;
   }
 
+  // 지금 도면의 등각투상도가 차지하는 범위: 열 X+Y칸, 행 X+Y+2Z칸. 짝수 칸 이동 제약까지 생각해 한 칸씩 여유를 둔다
+  function boardNeed() {
+    var sz = L().solid.size, cs = sz[0] + sz[1], rs = sz[0] + sz[1] + 2 * sz[2];
+    var c = Math.max(5, Math.ceil(cs / 2) + 1), r = Math.max(8, Math.ceil(rs / 2) + 1);
+    return { c: c, r: r, key: c + 'x' + r };
+  }
   function layoutBoard() {
     var rect = board.getBoundingClientRect();
     geo.w = rect.width; geo.h = rect.height;
@@ -163,10 +169,12 @@
     var overlaps = tb.top < rect.bottom - 4 && tb.left > rect.left && tb.top > rect.top;
     geo.block = overlaps ? { x: tb.left - rect.left - pad, y: tb.top - rect.top - pad } : null;
     var freeH = overlaps ? geo.block.y : geo.h;
-    // 판 안쪽 여백(0.4칸)을 빼고도 가로 ±5열, 세로 ±8행의 점이 항상 보이도록 한 칸 크기를 잡는다.
-    // 4×4 판(가로 8열·세로 14행)도 위치를 옮겨 가며 놓을 수 있는 크기다.
-    var s = Math.min(geo.w / (2 * (5 * COS30 + 0.45)), freeH / (2 * (8 * 0.5 + 0.45)));
-    geo.s = Math.max(24, Math.min(88, s));
+    // 판 안쪽 여백(0.4칸)을 빼고도 필요한 열·행의 점이 모두 보이도록 한 칸 크기를 잡는다.
+    // 기본은 가로 ±5열, 세로 ±8행(4×4 판, 3층까지). 더 큰 도면은 그만큼 칸이 작아진다.
+    var need = boardNeed();
+    geo.need = need.key;
+    var s = Math.min(geo.w / (2 * (need.c * COS30 + 0.45)), freeH / (2 * (need.r * 0.5 + 0.45)));
+    geo.s = Math.max(18, Math.min(88, s));
     geo.ox = geo.w / 2;
     geo.oy = freeH / 2;
     // 화면 전체를 덮을 만큼의 격자 범위 (실제 표시는 inBoard가 거른다)
@@ -588,6 +596,7 @@
     st.style.animationDelay = '0s';
     if (lv.solved) { st.innerHTML = '승인<small>APPROVED · GB INDUSTRIES</small>'; st.className = 'stamp show'; }
     $('tb-state').textContent = lv.solved ? '승인' : '작성 중';
+    if (geo.need !== boardNeed().key) layoutBoard();   // 큰 도면으로 넘어가면 격자를 다시 깐다
     renderViews();
     renderSegs();
     syncControls();

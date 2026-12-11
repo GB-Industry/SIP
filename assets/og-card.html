@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 링크 미리보기 카드(assets/og.jpg) 원본. 1200×630으로 캡처해 JPEG로 저장한다. 앱에는 넣지 않는다 -->
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ink: #f3f7ff; --ink-2: rgba(243,247,255,.78); --ink-3: rgba(243,247,255,.5); --label: rgba(243,247,255,.72);
+          --display: 'Gowun Dodum', sans-serif; --body: 'Gothic A1', sans-serif; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; color: var(--ink); font-family: var(--body); word-break: keep-all;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.12  0 0 0 0 0.3  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      radial-gradient(120% 100% at 25% 15%, #114672, #0b385f 50%, #09304f);
+  }
+  .border { position: absolute; inset: 22px; border: 2.4px solid var(--ink); }
+  .border::before { content: ''; position: absolute; inset: 8px; border: 1px solid var(--ink-3); }
+  .text { position: absolute; left: 78px; top: 78px; width: 520px; }
+  .kicker { font: 700 15px var(--body); letter-spacing: .2em; color: var(--label); display: flex; align-items: center; gap: 12px; }
+  .logo { width: 16px; height: 24px; background: var(--ink); -webkit-mask: url(gb-logo.png) center/contain no-repeat; mask: url(gb-logo.png) center/contain no-repeat; }
+  h1 { margin: 34px 0 0; font: 400 168px/0.9 var(--display); letter-spacing: .06em; }
+  .en { margin-top: 22px; font: 400 27px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .en b { color: var(--ink); font-weight: 700; }
+  .ko { margin-top: 30px; font: 400 27px/1.5 var(--display); color: var(--ink); }
+  .meta { position: absolute; left: 78px; bottom: 70px; display: flex; gap: 14px; }
+  .meta span { font: 700 15px var(--body); letter-spacing: .14em; padding: 8px 16px 7px; border: 1.5px solid var(--ink-3); border-radius: 999px; color: var(--ink-2); }
+  .art { position: absolute; right: 40px; top: 40px; width: 560px; height: 550px; }
+  .art .grid circle { fill: rgba(243,247,255,.32); }
+  .art line { stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+  .art line.outline { stroke-width: 4.6; }
+  .art .f-z { fill: rgba(243,247,255,.5); } .art .f-y { fill: rgba(243,247,255,.3); } .art .f-x { fill: rgba(243,247,255,.16); }
+  .stamp { position: absolute; right: 74px; bottom: 62px; transform: rotate(-8deg); padding: 10px 20px 8px; border: 4px double var(--ink);
+           border-radius: 8px; font: 400 46px/1 var(--display); letter-spacing: .12em; text-align: center; }
+  .stamp small { display: block; margin-top: 6px; font: 500 12px var(--body); letter-spacing: .08em; color: var(--ink-2); }
+</style>
+</head>
+<body>
+  <div class="border"></div>
+  <div class="text">
+    <div class="kicker"><span class="logo"></span>GB INDUSTRIES · ISOMETRIC DRAFTING PUZZLE</div>
+    <h1>SIP</h1>
+    <div class="en"><b>S</b>ketch <b>I</b>sometric <b>P</b>uzzles</div>
+    <div class="ko">세 투상도를 읽고<br>등각투상도를 그려 맞히는 청사진 퍼즐</div>
+  </div>
+  <div class="meta"><span>50 DRAWINGS</span><span>3각법</span><span>웹에서 바로 플레이</span></div>
+  <svg class="art" id="art"></svg>
+  <div class="stamp">승인<small>APPROVED · GB INDUSTRIES</small></div>
+<script src="../geometry.js"></script>
+<script>
+  var G = window.Iso, NS = 'http://www.w3.org/2000/svg', COS = Math.cos(Math.PI / 6);
+  var svg = document.getElementById('art'), W = 560, H = 550, s = 62;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
+  var solid = G.makeSolid(G.voxelsFromHeights([[3, 2, 1], [2, 1, 0], [1, 0, 0]]));
+  var ans = G.isoAnswer(solid);
+  var pts = []; ans.segs.forEach(function (k) { var q = G.parseSeg(k); pts.push([q.c1, q.r1], [q.c2, q.r2]); });
+  var cx = (Math.min.apply(null, pts.map(function (p) { return p[0]; })) + Math.max.apply(null, pts.map(function (p) { return p[0]; }))) / 2;
+  var cy = (Math.min.apply(null, pts.map(function (p) { return p[1]; })) + Math.max.apply(null, pts.map(function (p) { return p[1]; }))) / 2;
+  function P(c, r) { return [W / 2 + (c - cx) * COS * s, H / 2 - 20 + (r - cy) * 0.5 * s]; }
+  var g = el('g', { class: 'grid' }, svg);
+  for (var c = -8; c <= 8; c++) for (var r = -14; r <= 14; r++) {
+    if ((c + r) % 2) continue; var p = P(c + Math.round(cx), r + Math.round(cy));
+    if (p[0] < 10 || p[0] > W - 10 || p[1] < 10 || p[1] > H - 10) continue;
+    el('circle', { cx: p[0], cy: p[1], r: 2.6 }, g);
+  }
+  Object.keys(ans.cells).forEach(function (key) {
+    var a = key.split('|');
+    el('polygon', { class: 'f-' + ans.cells[key].face.axis, points: G.triVerts(a[0], +a[1], +a[2]).map(function (v) { return P(v[0], v[1]).join(','); }).join(' ') }, svg);
+  });
+  ans.segs.forEach(function (k) { var q = G.parseSeg(k), a = P(q.c1, q.r1), b = P(q.c2, q.r2);
+    el('line', { class: ans.outline.has(k) ? 'outline' : '', x1: a[0], y1: a[1], x2: b[0], y2: b[1] }, svg); });
+</script>
+</body>
+</html>

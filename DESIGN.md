@@ -327,3 +327,4 @@ On small screens the approval stamp sits 68px from the top of the board so it cl
 ## App icon
 
 The tab icon and app icon show a white isometric box (1.25 × 0.85 × 0.9 cells) on a Prussian-blue rounded square. It is drawn with 4.2/64 round-capped lines and a 20% white top face. One edge, the top back edge, is left out: the box is a drawing waiting for its last line. Files: assets/favicon.svg, favicon.png (32), apple-touch-icon.png (180), icon-512.png.
+- **Board scale per sheet:** the cell size is picked per sheet so the dots always cover at least ±5 columns and ±8 rows (inset 0.45 cell). Bigger solids (from No.41: 5×5, 6×4, up to 4 high) need ⌈(X+Y)/2⌉+1 columns and ⌈(X+Y+2Z)/2⌉+1 rows, and the cell shrinks to fit them. The lattice is rebuilt only when that requirement changes.

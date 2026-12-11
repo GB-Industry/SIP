@@ -34,10 +34,10 @@ The player builds the 3D reading themselves instead of picking from multiple cho
 - Views shown: front, top, right side, laid out in third-angle projection (3각법), with hidden lines dashed in the views.
 - Hidden edges are omitted in the isometric answer: the player draws visible edges only.
 - Feedback on a wrong answer is only right/wrong (반려), without showing which edges are off.
-- Levels: a hand-authored set of 40 solids of rising difficulty, the first one acting as the tutorial. Each solid is checked to be the only one whose three views match. Every alternative heightmap that keeps the same footprint, the same top-view regions and the same front and side outline heights is enumerated, and all with identical views (hidden lines included) must give the same isometric drawing.
+- Levels: a hand-authored set of 50 solids of rising difficulty, the first one acting as the tutorial. Each solid is checked to be the only one whose three views match. Every alternative heightmap that keeps the same footprint, the same top-view regions and the same front and side outline heights is enumerated, and all with identical views (hidden lines included) must give the same isometric drawing.
 - Progress: solved drawings are saved in the browser (`localStorage`, key `sip-progress`), and the game resumes at the first unsolved one. The 도면 목록 (drawing index, the `L` key) shows the isometric view of each solved level; unsolved levels stay as blank sheets with their names hidden.
 - Open decisions, not settled yet:
-  - more puzzles or a generator, and difficulty beyond the first 40;
+  - more puzzles or a generator, and difficulty beyond the first 50;
   - scoring, timer or stars;
   - touch/mobile support;
 
