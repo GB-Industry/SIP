@@ -3,7 +3,7 @@
 A web puzzle game where you read three orthographic views (top, front and right side) and draw the matching **isometric drawing** of the solid on an isometric dot grid.
 It is styled as a blueprint sheet, so playing feels like drafting by hand.
 
-**Play:** https://gb-industry.github.io/SIP/
+**Play:** https://www.sippuzzle.xyz/
 
 ![SIP gameplay](assets/screenshot.png)
 
