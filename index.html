@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function () {
+var set = function () { document.documentElement.style.setProperty('--app-h', window.innerHeight + 'px'); };
+set();
+window.addEventListener('resize', set);
+window.addEventListener('orientationchange', function () { setTimeout(set, 250); });
+})();
+</script>
+<title>SIP — Sketch Isometric Puzzles · 세 투상도를 보고 등각투상도 그리기</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+<meta name="description" content="세 투상도(평면도·정면도·우측면도)를 읽고 등각투상도를 그려 맞히는 청사진 퍼즐. 도면을 그려 결재받아 보세요.">
+<meta name="theme-color" content="#0b385f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GB INDUSTRIES">
+<meta property="og:title" content="SIP — Sketch Isometric Puzzles">
+<meta property="og:description" content="세 투상도를 읽고 등각투상도를 그려 맞히는 청사진 퍼즐 · 한국어 / English">
+<meta property="og:url" content="https://gb-industry.github.io/SIP/">
+<meta property="og:image" content="https://gb-industry.github.io/SIP/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SIP 로고와 피라미드 계단 모양 입체의 등각투상도, 승인 도장">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.678c4502f1.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8 4 20z"/><path d="M14 6.6l3.4 3.4"/></symbol>
+<symbol id="i-eraser" viewBox="0 0 24 24"><path d="M8.5 19.5h11"/><path d="M3.9 14.1l9.2-9.2a2 2 0 0 1 2.8 0l3.2 3.2a2 2 0 0 1 0 2.8l-8.4 8.4H7.4l-3.5-3.5a1.2 1.2 0 0 1 0-1.7z"/><path d="M9 9l6 6"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.5h5V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-lang" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.6 2.4 3.8 5.2 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.2-3.8-8.5s1.2-6.1 3.8-8.5z"/></symbol>
+<symbol id="i-index" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.2v.1"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+</defs>
+</svg>
+<div class="sheet">
+<div class="zones zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+<div class="zones zones-side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+<main class="frame">
+<section class="views" aria-labelledby="views-title">
+<header class="views-head">
+<div>
+<h1 id="views-title"><span lang="en">SIP</span> <span class="title-en" lang="en"><b>S</b>ketch <b>I</b>sometric <b>P</b>uzzles</span></h1>
+<p class="lede" data-t>세 투상도를 읽고 등각투상도를 그리세요</p>
+</div>
+<svg class="proj-symbol" viewBox="0 0 64 30" role="img" aria-label="제3각법 기호" data-t-attr="aria-label">
+<path d="M4 7 L24 3 L24 27 L4 23 Z"/>
+<line x1="1" y1="15" x2="27" y2="15" class="center"/>
+<circle cx="46" cy="15" r="12"/>
+<circle cx="46" cy="15" r="6"/>
+<line x1="31" y1="15" x2="61" y2="15" class="center"/>
+<line x1="46" y1="0" x2="46" y2="30" class="center"/>
+</svg>
+</header>
+<div class="section-rule"><span data-t>투상도</span><span lang="en">ORTHOGRAPHIC VIEWS</span></div>
+<div class="views-grid" id="views-grid">
+<svg class="proj-lines" id="proj-lines" aria-hidden="true"></svg>
+<figure class="view view-top"><figcaption><b data-t>평면도</b><span lang="en">TOP</span></figcaption><svg id="view-top" role="img" aria-label="평면도"></svg></figure>
+<figure class="view view-front"><svg id="view-front" role="img" aria-label="정면도"></svg><figcaption><b data-t>정면도</b><span lang="en">FRONT</span></figcaption></figure>
+<figure class="view view-right"><svg id="view-right" role="img" aria-label="우측면도"></svg><figcaption><b data-t>우측면도</b><span lang="en">RIGHT</span></figcaption></figure>
+</div>
+<p class="legend"><span class="lg-item"><span class="lg lg-solid"></span><span data-t>보이는 선</span></span><span class="lg-item"><span class="lg lg-dash"></span><span data-t>숨은 선</span></span><span class="lg-item"><span class="lg lg-proj"></span><span data-t>투상선</span></span></p>
+</section>
+<section class="board-wrap" aria-label="등각투상도 작도판" data-t-attr="aria-label">
+<svg id="board" class="board" tabindex="0" aria-label="등각 점 격자. 끌어서 선을 그립니다." data-t-attr="aria-label"></svg>
+<div class="stamp" id="stamp" aria-hidden="true"></div>
+<button class="info-btn" id="info-btn" aria-label="작도 안내 다시 보기" title="작도 안내" data-t-attr="aria-label title"><svg><use href="#i-info"/></svg></button>
+<button class="info-btn levels-btn" id="levels-btn" aria-label="도면 목록" title="도면 목록 (L)" aria-haspopup="dialog" data-t-attr="aria-label title"><svg><use href="#i-index"/></svg></button>
+<button class="info-btn sound-btn" id="sound-btn" aria-label="효과음" data-t-attr="aria-label" aria-pressed="true"><svg><use href="#i-sound"/></svg></button>
+<button class="info-btn lang-btn" id="lang-btn" aria-label="Language" title="Language" aria-expanded="false" aria-controls="lang-menu"><svg><use href="#i-lang"/></svg><span id="lang-now" lang="en">KO</span></button>
+<div class="lang-menu" id="lang-menu" role="group" aria-label="언어 선택" data-t-attr="aria-label" hidden>
+<span class="lang-title" lang="en">LANGUAGE</span>
+<button type="button" data-lang="ko" lang="ko">한국어</button>
+<button type="button" data-lang="en" lang="en">English</button>
+</div>
+</section>
+<aside class="titleblock" id="titleblock" aria-label="표제란" data-t-attr="aria-label">
+<div class="tb-head">
+<div class="tb-titles">
+<span class="tb-label" data-t>도면명</span>
+<strong class="tb-name" id="tb-name">각재</strong>
+<span class="tb-meta"><span data-t>3각법</span><i></i>NTS<i></i><span id="tb-state" aria-live="polite">작성 중</span></span>
+</div>
+<nav class="sheets" aria-label="도면 넘기기" data-t-attr="aria-label">
+<button class="nav-btn" id="prev" aria-label="이전 도면" title="이전 도면" data-t-attr="aria-label title"><svg><use href="#i-prev"/></svg></button>
+<button class="nav-btn" id="next" aria-label="다음 도면" title="다음 도면" data-t-attr="aria-label title"><svg><use href="#i-next"/></svg></button>
+</nav>
+</div>
+<div class="tb-tools" role="toolbar" aria-label="작도 도구" data-t-attr="aria-label">
+<button class="tool is-on" id="tool-pen" aria-pressed="true" aria-label="그리기" title="그리기 (P)" data-t-attr="aria-label title"><svg><use href="#i-pen"/></svg></button>
+<button class="tool" id="tool-eraser" aria-pressed="false" aria-label="지우기" title="지우기 (E)" data-t-attr="aria-label title"><svg><use href="#i-eraser"/></svg></button>
+<span class="tool-sep" aria-hidden="true"></span>
+<button class="tool" id="tool-undo" aria-label="되돌리기" title="되돌리기 (Ctrl+Z)" data-t-attr="aria-label title"><svg><use href="#i-undo"/></svg></button>
+<button class="tool" id="tool-clear" aria-label="전부 지우기" title="전부 지우기" aria-haspopup="dialog" aria-expanded="false" aria-controls="confirm-clear" data-t-attr="aria-label title"><svg><use href="#i-clear"/></svg></button>
+</div>
+<div class="confirm" id="confirm-clear" role="alertdialog" aria-labelledby="confirm-q" aria-describedby="confirm-d" hidden>
+<p class="confirm-q" id="confirm-q" data-t>정말 모두 지울까요?</p>
+<p class="confirm-d" id="confirm-d" data-t>이 도면에 그린 선이 전부 사라져요. 되돌리기로 복구할 수 있어요.</p>
+<div class="confirm-act">
+<button class="confirm-no" id="confirm-no" data-t>취소</button>
+<button class="confirm-yes" id="confirm-yes" data-t>모두 지우기</button>
+</div>
+</div>
+<button class="seal" id="check"><svg class="seal-timer" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><span class="seal-ko" id="check-ko">결재</span><span class="seal-en" id="check-en" aria-hidden="true">SUBMIT</span></button>
+</aside>
+</main>
+<p class="maker"><span class="maker-logo" role="img" aria-label="GB INDUSTRIES 로고" data-t-attr="aria-label"></span><b>GB INDUSTRIES</b><span aria-hidden="true">· THIRD ANGLE PROJECTION</span></p>
+</div>
+<div class="rotate-hint" id="rotate-hint" role="dialog" aria-modal="true" aria-labelledby="rotate-title" aria-describedby="rotate-desc">
+<svg class="rotate-art" viewBox="0 0 120 120" aria-hidden="true">
+<path class="rotate-arc" d="M30 26a44 44 0 0 1 64 6"/>
+<path class="rotate-arc" d="M87 25l7 7-9 3"/>
+<g class="rotate-phone">
+<rect x="40" y="30" width="40" height="70" rx="6"/>
+<line x1="54" y1="37" x2="66" y2="37"/>
+<path class="rotate-iso" d="M60 56l10 6v11l-10 6-10-6V62z M50 62l10 6 10-6 M60 68v11"/>
+</g>
+</svg>
+<p class="rotate-kicker" data-t>LANDSCAPE · 가로 보기</p>
+<h2 id="rotate-title" data-t>휴대폰을 가로로 돌려 주세요</h2>
+<p id="rotate-desc"><span data-t>도면을 넓게 펼쳐야 선을 긋기 편해요.</span><br><span id="rotate-tip">화면 자동 회전이 꺼져 있다면 먼저 켜 주세요.</span></p>
+<button class="guide-go rotate-full" id="rotate-ext" type="button" hidden>기본 브라우저로 열기</button>
+<button class="guide-go rotate-full" id="rotate-full" type="button" hidden data-t>가로 전체 화면으로 보기</button>
+<button class="rotate-skip" id="rotate-skip" type="button" data-t>세로로 계속하기</button>
+<button class="lang-other" type="button"></button>
+</div>
+<dialog class="guide levels" id="levels" aria-labelledby="levels-title">
+<div class="guide-sheet">
+<header class="guide-head">
+<div>
+<span class="guide-kicker" data-t>도면 목록 · DRAWING INDEX</span>
+<h2 id="levels-title" data-t>도면 목록</h2>
+</div>
+<div class="levels-side">
+<p class="levels-count"><b id="levels-done">0</b> / <span id="levels-total">0</span><small data-t>승인</small></p>
+<button class="levels-close" id="levels-close" aria-label="닫기" data-t-attr="aria-label"><svg><use href="#i-close"/></svg></button>
+</div>
+</header>
+<ol class="level-grid" id="level-grid"></ol>
+</div>
+</dialog>
+<dialog class="guide" id="guide" aria-labelledby="guide-title">
+<form method="dialog" class="guide-sheet">
+<header class="guide-head">
+<div>
+<span class="guide-kicker" data-t>주기 · NOTES</span>
+<h2 id="guide-title" data-t>작도 안내</h2>
+</div>
+<div class="guide-firm"><span class="maker-logo" aria-hidden="true"></span><span>GB INDUSTRIES<br><small data-t>도면 발행처</small></span></div>
+</header>
+<ol class="guide-notes">
+<li data-t><b>세 투상도를 읽는다.</b> 왼쪽의 평면도, 정면도, 우측면도가 하나의 입체를 보여 준다.</li>
+<li data-t><b>점에서 점으로 끈다.</b> 누른 채로 방향을 바꾸면 선이 이어진다.</li>
+<li data-t><b>보이는 모서리만 그린다.</b> 숨은 선은 생략한다.</li>
+<li class="note-fine" data-t><b>틀리면 지운다.</b> 지우기 도구를 쓰거나 Shift를 누른 채 끈다.</li>
+<li class="note-coarse" data-t><b>틀리면 지운다.</b> 지우기 도구로 바꾸고 끌거나 선을 누른다.</li>
+<li data-t><b>다 그렸으면 결재를 올린다.</b> 맞으면 승인 도장과 함께 다음 도면으로 넘어가고, 틀리면 반려된다.</li>
+</ol>
+<dl class="guide-keys">
+<div><dt><svg><use href="#i-pen"/></svg></dt><dd data-t>그리기 <kbd>P</kbd></dd></div>
+<div><dt><svg><use href="#i-eraser"/></svg></dt><dd data-t>지우기 <kbd>E</kbd></dd></div>
+<div><dt><svg><use href="#i-undo"/></svg></dt><dd data-t>되돌리기 <kbd>Ctrl Z</kbd></dd></div>
+<div><dt><svg><use href="#i-clear"/></svg></dt><dd data-t>전부 지우기</dd></div>
+</dl>
+<div class="guide-foot">
+<button class="lang-other" type="button"></button>
+<button class="guide-go" value="go" autofocus data-t>작도 시작</button>
+</div>
+</form>
+</dialog>
+<script src="app.ec43699a2c.js"></script>
+</body>
+</html>
