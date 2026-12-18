@@ -43,7 +43,7 @@ window.addEventListener('orientationchange', function () { setTimeout(set, 250);
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.16ba05d14b.css">
+<link rel="stylesheet" href="style.680020837d.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -84,6 +84,7 @@ window.addEventListener('orientationchange', function () { setTimeout(set, 250);
 <div class="section-rule"><span data-t>투상도</span><span lang="en">ORTHOGRAPHIC VIEWS</span></div>
 <div class="views-grid" id="views-grid">
 <svg class="proj-lines" id="proj-lines" aria-hidden="true"></svg>
+<div class="cover" aria-hidden="true"><span class="cover-seal"><span class="maker-logo"></span><b data-t>봉인</b></span></div>
 <figure class="view view-top"><figcaption><b data-t>평면도</b><span lang="en">TOP</span></figcaption><svg id="view-top" role="img" aria-label="평면도"></svg></figure>
 <figure class="view view-front"><svg id="view-front" role="img" aria-label="정면도"></svg><figcaption><b data-t>정면도</b><span lang="en">FRONT</span></figcaption></figure>
 <figure class="view view-right"><svg id="view-right" role="img" aria-label="우측면도"></svg><figcaption><b data-t>우측면도</b><span lang="en">RIGHT</span></figcaption></figure>
@@ -91,7 +92,16 @@ window.addEventListener('orientationchange', function () { setTimeout(set, 250);
 <p class="legend"><span class="lg-item"><span class="lg lg-solid"></span><span data-t>보이는 선</span></span><span class="lg-item"><span class="lg lg-dash"></span><span data-t>숨은 선</span></span><span class="lg-item"><span class="lg lg-proj"></span><span data-t>투상선</span></span></p>
 </section>
 <section class="board-wrap" aria-label="등각투상도 작도판" data-t-attr="aria-label">
+<div class="clock" id="clock" aria-hidden="true">45</div>
 <svg id="board" class="board" tabindex="0" aria-label="등각 점 격자. 끌어서 선을 그립니다." data-t-attr="aria-label"></svg>
+<svg class="fuse" id="fuse" aria-hidden="true"><path class="ash"/><path class="burn"/><g class="spark"><circle r="3.4"/><path d="M-9 0H-5.5M5.5 0H9M0-9V-5.5M0 5.5V9"/></g></svg>
+<div class="seal-card" id="seal-card" hidden>
+<p class="seal-kicker" id="seal-kicker">봉인 도면</p>
+<p class="seal-num"><b>45</b><span data-t>초</span></p>
+<p class="seal-desc" id="seal-desc"></p>
+<button class="guide-go" id="seal-open" type="button">도면 펼치기</button>
+</div>
+<span class="say" id="clock-say" aria-live="assertive"></span>
 <div class="stamp" id="stamp" aria-hidden="true"></div>
 <button class="info-btn" id="info-btn" aria-label="작도 안내 다시 보기" title="작도 안내" data-t-attr="aria-label title"><svg><use href="#i-info"/></svg></button>
 <button class="info-btn levels-btn" id="levels-btn" aria-label="도면 목록" title="도면 목록 (L)" aria-haspopup="dialog" data-t-attr="aria-label title"><svg><use href="#i-index"/></svg></button>
@@ -200,6 +210,6 @@ window.addEventListener('orientationchange', function () { setTimeout(set, 250);
 </div>
 </form>
 </dialog>
-<script src="app.a0b2fbc00d.js"></script>
+<script src="app.9233805b42.js"></script>
 </body>
 </html>
